@@ -1,0 +1,7 @@
+#dev_tool { width:min(100%,720px); margin:14px auto 0; padding:16px; border:1px dashed #b8a9a9; border-radius:14px; background:#fff; }
+    #dev_tool h3 { margin:0 0 5px; }
+    #dev_tool button { margin:5px 6px 0 0; }
+    #taskList { list-style:none; padding:0; margin:12px 0 0; }
+    #taskList .row { gap:10px; }
+    @media (min-width: 900px) { body { align-content:center; } }
+    
