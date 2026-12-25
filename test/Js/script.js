@@ -234,7 +234,7 @@ function runTicker() {
             stop();
             complete();
         }
-    }, 1000); // Update every 2 seconds
+    }, 1000); // Update every 1 seconds
 }
 
 function recover() {

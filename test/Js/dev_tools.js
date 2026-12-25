@@ -8,3 +8,12 @@ function reset() {
 function add_data() {
   localStorage.setItem();
 }
+//reads data from the browser localstorage database
+function read(){
+  const x = document.getElementById("read_database");
+
+if (typeof(Storage) !== "undefined") {
+  // Retrieve
+  x.innerHTML = localStorage.getItem("pomo_users_v1");
+ }
+}

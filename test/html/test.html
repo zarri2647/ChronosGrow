@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+  </head>
+  <body>
+    <div id="read_database_user"></div>
+    <hr/>
+    <div id="read_database_data"></div>
+    <script>
+    const x = document.getElementById("read_database_user");
+    const y = document.getElementById("read_database_data");
+
+    if (typeof(Storage) !== "undefined") {
+  // Retrieve
+y.innerHTML = localStorage.getItem("pomo_data_v1");
+
+}
+if (typeof(Storage) !== "undefined") {
+  // Retrieve
+  x.innerHTML = localStorage.getItem("pomo_users_v1");
+ // x.innerHTML = localStorage.getItem("pomo_data_v1");
+
+}
+    </script>
+  </body>
+</html>
