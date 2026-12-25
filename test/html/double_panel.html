@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css" type="text/css" media="all" />
+    <link rel="stylesheet" href="../css/style2.css" type="text/css" media="all" />
+
+    <title></title>    
+    <style>
+    #container{
+      display:flex;
+    }
+    #panel1, #panel2 {
+    width: min(100%, 720px);
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px #0001;
+    margin-bottom:50px;
+}
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="container">
+    <div id="panel1">
+      <section id="timerPanel" class="panel">
+        <p class="small">YOUR FOCUS SPACE</p>
+        <div class="tabs">
+          <button data-mode="work" class="active">Focus</button
+          ><button data-mode="short_break">Short break</button
+          ><button data-mode="long_break">Long break</button>
+          <button data-mode="custom">custom</button>
+        </div>
+        <div id="clock">25:00</div>
+        <div
+          class="progress-wrap"
+          role="progressbar"
+          aria-label="Timer progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progressTrack"
+        >
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p id="progressText" class="small">0% completed</p>
+        <div class="custom">
+          <label for="customMinutes"
+            >Custom duration (1–180 min)<input
+              id="customMinutes"
+              type="number"
+              min="1"
+              max="180"
+              step="1"
+              value="25" /></label
+          ><button id="applyCustom" type="button">Apply duration</button>
+        </div>
+        <p id="status" class="muted">Ready when you are.</p>
+        <div class="controls">
+          <button class="primary" id="start">Start</button
+          ><button id="pause">Pause</button><button id="reset">Reset</button>
+        </div>
+        <p id="message" class="small"></p>
+        <p class="small">
+          Timer state is saved in this browser and can resume after reopening
+          it.
+        </p>
+      </section>
+    </div>
+    <div id="panel2">world</div>
+      </section>
+    </main>
+  </body>
+</html>
