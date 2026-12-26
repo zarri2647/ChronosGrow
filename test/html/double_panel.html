@@ -33,11 +33,11 @@
     margin: 20px auto;
     text-align: center;
   }
-  #img_plant {
+  #img_plant, img {
     width: 150px;
     height: 150px;
     border-radius: 5px;
-    background-color: #292b35;
+    background-color: white;
     margin: 0 auto;
   }
 
@@ -65,6 +65,22 @@
       display: block !important;
     }
   }
+    #read_user {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+
+      /* Wrap long data */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+
+      /* Preserve JSON formatting */
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
 </style>
 
   </head>
@@ -84,7 +100,9 @@
       
       <section id="timerPanel" class="panel">
               <div id="panel3" class="hidden3" style="align:center">
-      <div id="img_plant"></div>
+      <div id="img_plant">
+        <img src="../img/plant.svg"/>
+      </div>
       <h1 align="center">plant name</h1>
     </div>
         
@@ -172,7 +190,9 @@
         
         
     <div id="panel2" class="hidden2"style="align:center">
-    <div id="img_plant"></div>
+    <div id="img_plant">
+      <img src="../img/plant.svg"/>
+    </div>
     <div
           class="progress-wrap"
           role="progressbar"
@@ -191,25 +211,50 @@
         
       </section>
     </main>
+    <!--
     <div id="dev_tool">
       <h3>Dev tools</h3>
       <p class="small">this is for Local testing only</p>
       <button id="devReset" type="button" onclick="reset()">Reset all local accounts &amp; data</button>
       <button id="readdata" type="button" onclick="read()">Read all local accounts &amp; data</button>
       <div>
-        <h1 id="read_database_user">hello</h1>
+        <pre id="read_database_user">hello</pre>
       </div>
       <button id="devAdd" type="button" class="primary">Add fake history</button>
     </section>
-    
-    <script>
+    -->
+     <script>
     const x = document.getElementById("read_database_user");
-    if (typeof(Storage) !== "undefined") {
-  // Retrieve
-  x.innerHTML = localStorage.getItem("pomo_users_v1");
- // x.innerHTML = localStorage.getItem("pomo_data_v1");
 
-}
+    if (typeof(Storage) !== "undefined") {
+
+      // Retrieve localStorage data
+      const data = localStorage.getItem("pomo_users_v1");
+
+      if (data) {
+
+        try {
+          // Format JSON with 4-space indentation
+          const formattedData = JSON.stringify(
+            JSON.parse(data),
+            null,
+            4
+          );
+
+          // Display formatted data
+          x.textContent = formattedData;
+
+        } catch (error) {
+          x.textContent = "Invalid JSON data: " + error.message;
+        }
+
+      } else {
+        x.textContent = "No users_v1 data found in localStorage.";
+      }
+
+    } else {
+      x.textContent = "Your browser does not support localStorage.";
+    }
     </script>
   </body>
 </html>
