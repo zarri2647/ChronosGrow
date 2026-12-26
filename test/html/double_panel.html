@@ -169,10 +169,26 @@
         <div id="historyList"></div>
       </section>
     </div>
+        
+        
     <div id="panel2" class="hidden2"style="align:center">
-      <div id="img_plant"></div>
-      <h1 align="center">plant name</h1>
+    <div id="img_plant"></div>
+    <div
+          class="progress-wrap"
+          role="progressbar"
+          aria-label="Timer progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progressTrack"
+        >
+    <div class="progress-bar" id="progressBar"></div>
     </div>
+    <p id="progressText" class="small">0% completed</p>
+    <h1 align="center">plant name</h1>
+    </div>
+        
+        
       </section>
     </main>
     <div id="dev_tool">
@@ -181,9 +197,19 @@
       <button id="devReset" type="button" onclick="reset()">Reset all local accounts &amp; data</button>
       <button id="readdata" type="button" onclick="read()">Read all local accounts &amp; data</button>
       <div>
-        <h1 id="read_database">hello</h1>
+        <h1 id="read_database_user">hello</h1>
       </div>
       <button id="devAdd" type="button" class="primary">Add fake history</button>
     </section>
+    
+    <script>
+    const x = document.getElementById("read_database_user");
+    if (typeof(Storage) !== "undefined") {
+  // Retrieve
+  x.innerHTML = localStorage.getItem("pomo_users_v1");
+ // x.innerHTML = localStorage.getItem("pomo_data_v1");
+
+}
+    </script>
   </body>
 </html>
