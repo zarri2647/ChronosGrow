@@ -8,51 +8,65 @@
 
     <title>double panel</title>    
     <style>
-    #container{
-      display:flex;
-    }
-    #panel1{
+  #container {
+    display: flex;
+  }
+  #panel1 {
     width: min(100%, 720px);
     background: white;
     padding: 25px;
     border-radius: 20px;
     box-shadow: 0 12px 40px #0001;
-    margin-bottom:50px;
-}
-    #panel2{
-    height:100%;
+    margin-bottom: 50px;
+  }
+  #panel2 {
+    height: 100%;
     width: auto;
     background: white;
     padding: 25px;
     border-radius: 20px;
     box-shadow: 0 12px 40px #0001;
-    margin-bottom:50px;
-    margin-left:50px;
+    margin-bottom: 50px;
+    margin-left: 50px;
+  }
+  #panel3 {
+    margin: 20px auto;
+    text-align: center;
+  }
+  #img_plant {
+    width: 150px;
+    height: 150px;
+    border-radius: 5px;
+    background-color: #292b35;
+    margin: 0 auto;
+  }
+
+  /* Desktop default: show hidden2, hide hidden3 */
+  .hidden2 {
+    display: block;
+  }
+  .hidden3 {
+    display: none;
+  }
+
+  /* Mobile (580px and below): hide hidden2, show hidden3 */
+  @media (max-width: 580px) {
+    body {
+      background-color: gray;
     }
-    #img_plant{
-      width:150px;
-      height:150px;
-      border-radius:5px;
-      background-color:#292b35;
+    #container {
+      padding: 17px;
+      display: block;
     }
-    /*it show square from desktop and hides the square inside timer*/
-    @media (max-width: 580px) {
-     body{
-       background-color:gray;
-     }
-      #container{
-        padding: 17px;
-       display:block;
-     }
-     /*#panel2{
-       width:1
-     }*/
-      .hidden2{
-    display: none !important;
-}
-}
-     
-  </style>
+    .hidden2 {
+      display: none !important;
+    }
+    .hidden3 {
+      display: block !important;
+    }
+  }
+</style>
+
   </head>
   <body>
     <main>
