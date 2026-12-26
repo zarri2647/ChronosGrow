@@ -1,0 +1,65 @@
+<!DOCTYPE html><html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocalStorage Viewer</title>  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 15px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      font-size: 22px;
+    }
+
+    #read_user {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+
+      /* Wrap long data */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+
+      /* Preserve JSON formatting */
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style></head><body>  <h1>Stored Users</h1>  <pre id="read_user"></pre>  <script>
+    const x = document.getElementById("read_user");
+
+    if (typeof(Storage) !== "undefined") {
+
+      // Retrieve localStorage data
+      const data = localStorage.getItem("pomo_users_v1");
+
+      if (data) {
+
+        try {
+          // Format JSON with 4-space indentation
+          const formattedData = JSON.stringify(
+            JSON.parse(data),
+            null,
+            4
+          );
+
+          // Display formatted data
+          x.textContent = formattedData;
+
+        } catch (error) {
+          x.textContent = "Invalid JSON data: " + error.message;
+        }
+
+      } else {
+        x.textContent = "No users_v1 data found in localStorage.";
+      }
+
+    } else {
+      x.textContent = "Your browser does not support localStorage.";
+    }
+  </script></body>
+</html>
