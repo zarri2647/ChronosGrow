@@ -18,17 +18,16 @@
     border-radius: 20px;
     box-shadow: 0 12px 40px #0001;
     margin-bottom:50px;
-    margin:50px;
 }
     #panel2{
-      height:100%;
-      width: min(100%);
+    height:100%;
+    width: auto;
     background: white;
     padding: 25px;
     border-radius: 20px;
     box-shadow: 0 12px 40px #0001;
     margin-bottom:50px;
-    margin:50px;
+    margin-left:50px;
     }
     #img_plant{
       width:150px;
@@ -36,19 +35,39 @@
       border-radius:5px;
       background-color:#292b35;
     }
-    /*
-    @media (max-width: 480px) {
-     #panel1, #panel2 {
+    /*it show square from desktop and hides the square inside timer*/
+    @media (max-width: 580px) {
+     body{
+       background-color:gray;
+     }
+      #container{
         padding: 17px;
        display:block;
      }
-}*/
-    </style>
+     /*#panel2{
+       width:1
+     }*/
+      .hidden2{
+    display: none !important;
+}
+}
+     
+  </style>
   </head>
   <body>
     <main>
       <section id="container">
     <div id="panel1">
+      <header class="top">
+        <div>
+          <div class="brand"><img src="../img/icon.png"/><div class="text-brand"></div></div>
+          <p class="muted">Welcome, <b id="who">user1</b></p>
+        </div>
+        <div>
+          <button id="logout">Log out</button>
+        </div>
+      </header>
+      
       <section id="timerPanel" class="panel">
         <p class="small">YOUR FOCUS SPACE</p>
         <div class="tabs">
@@ -92,12 +111,66 @@
           it.
         </p>
       </section>
+      <section id="d" class="ss">
+          <h2>Task Organizer</h2>
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter task name (e.g., Read Research Chapter 1)..."
+          />
+          <input type="date" id="dateInput" />
+          <button onclick="addTask()" style="width: 100%">Add Task</button>
+
+          <ul id="taskList"></ul> 
+          </section>
+      <section id="stats" class="stats">
+        <div class="stat">
+          <span>Total focus time</span><strong id="total">0m</strong>
+        </div>
+        <div class="stat">
+          <span>Today's focus</span><strong id="today">0m</strong>
+        </div>
+        <div class="stat">
+          <span>Sessions</span><strong id="count">0</strong>
+        </div>
+      </section>
+      <!--pasting here-->
+      <div id="panel3" class="hidden3" style="align:center">
+      <div id="img_plant"></div>
+      <h1 align="center">plant name</h1>
     </div>
-    <div id="panel2">
+<!--==============================-->
+      <section id="recent">
+        <div class="head">
+          <h3>Recent sessions</h3>
+          <button class="link" id="allHistory">View all</button>
+        </div>
+        <div id="recentList"></div>
+      </section>
+      
+      <section id="history" class="hidden">
+        <div class="head">
+          <h3>Study history</h3>
+          <button id="back">Back to timer</button>
+        </div>
+        <div id="historyList"></div>
+      </section>
+    </div>
+    <div id="panel2" class="hidden2"style="align:center">
       <div id="img_plant"></div>
       <h1 align="center">plant name</h1>
     </div>
       </section>
     </main>
+    <div id="dev_tool">
+      <h3>Dev tools</h3>
+      <p class="small">this is for Local testing only</p>
+      <button id="devReset" type="button" onclick="reset()">Reset all local accounts &amp; data</button>
+      <button id="readdata" type="button" onclick="read()">Read all local accounts &amp; data</button>
+      <div>
+        <h1 id="read_database">hello</h1>
+      </div>
+      <button id="devAdd" type="button" class="primary">Add fake history</button>
+    </section>
   </body>
 </html>
