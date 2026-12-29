@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pomodoro XP Timer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #121221;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 420px;
+    background: #1e1e35;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.timer {
+    font-size: 65px;
+    font-weight: bold;
+    margin: 25px 0;
+    color: #ff7979;
+}
+
+.progress-container {
+    height: 8px;
+    background: #33334c;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #ff7979;
+    transition: width 1s linear;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.start {
+    background: #ff7979;
+    color: white;
+}
+
+.pause {
+    background: #454563;
+    color: white;
+}
+
+.reset {
+    background: #33334c;
+    color: white;
+}
+
+.xp-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #292944;
+    border-radius: 15px;
+}
+
+.xp-box h2 {
+    color: #ffd166;
+    font-size: 16px;
+}
+
+.xp {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ffd166;
+    margin-top: 10px;
+}
+
+.reward {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #70e1a1;
+    min-height: 25px;
+}
+
+.sessions {
+    color: #aaa;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🍅 Focus Timer</h1>
+    <p class="subtitle">Stay focused. Earn XP. Level up!</p>
+
+    <div class="timer" id="timer">25:00</div>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="buttons">
+        <button class="start" onclick="startTimer()">Start</button>
+        <button class="pause" onclick="pauseTimer()">Pause</button>
+        <button class="reset" onclick="resetTimer()">Reset</button>
+    </div>
+
+    <div class="xp-box">
+        <h2>⭐ TOTAL XP</h2>
+        <div class="xp" id="totalXP">0 XP</div>
+    </div>
+
+    <div class="reward" id="reward">
+        Complete a session to earn XP!
+    </div>
+
+    <div class="sessions">
+        Completed Sessions: <span id="sessions">0</span>
+    </div>
+
+</div>
+
+<script>
+
+const WORK_TIME = 25 * 60;
+
+let timeLeft = WORK_TIME;
+let timerInterval = null;
+let totalXP = 0;
+let sessions = 0;
+
+const timerDisplay = document.getElementById("timer");
+const progressBar = document.getElementById("progress");
+const xpDisplay = document.getElementById("totalXP");
+const rewardDisplay = document.getElementById("reward");
+
+function updateTimer() {
+
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    timerDisplay.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+
+    let progress = ((WORK_TIME - timeLeft) / WORK_TIME) * 100;
+
+    progressBar.style.width = progress + "%";
+}
+
+function startTimer() {
+
+    if (timerInterval !== null) return;
+
+    rewardDisplay.textContent = "🔥 Stay focused!";
+
+    timerInterval = setInterval(() => {
+
+        if (timeLeft > 0) {
+
+            timeLeft--;
+            updateTimer();
+
+        } else {
+
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            giveReward();
+
+        }
+
+    }, 1000);
+}
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    rewardDisplay.textContent = "⏸️ Timer paused.";
+}
+
+function resetTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    timeLeft = WORK_TIME;
+
+    updateTimer();
+
+    rewardDisplay.textContent = "Complete a session to earn XP!";
+}
+
+function giveReward() {
+
+    // Random XP reward
+    const rewards = [5, 10, 15];
+
+    const randomXP =
+        rewards[Math.floor(Math.random() * rewards.length)];
+
+    totalXP += randomXP;
+    sessions++;
+
+    xpDisplay.textContent = totalXP + " XP";
+
+    document.getElementById("sessions").textContent = sessions;
+
+    rewardDisplay.innerHTML =
+        "🎉 Congratulations! You earned <b>+" +
+        randomXP + " XP!</b>";
+
+    // Notification
+    alert("🎉 Pomodoro Complete!\nYou earned +" + randomXP + " XP!");
+
+    // Reset timer
+    timeLeft = WORK_TIME;
+    updateTimer();
+}
+
+updateTimer();
+
+</script>
+
+</body>
+</html>
