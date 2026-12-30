@@ -23,8 +23,8 @@ body {
 }
 
 .container {
-    width: 90%;
-    max-width: 420px;
+    width: 100%;
+    max-width: 520px;
     background: #1e1e35;
     padding: 30px;
     border-radius: 20px;
@@ -50,7 +50,7 @@ h1 {
 }
 
 .progress-container {
-    height: 8px;
+    height: 10px;
     background: #33334c;
     border-radius: 10px;
     overflow: hidden;
@@ -149,6 +149,8 @@ button:hover {
 
     <div class="buttons">
         <button class="start" onclick="startTimer()">Start</button>
+      <div class="buttons">
+        <button class="start" onclick="giveReward()">reward</button>
         <button class="pause" onclick="pauseTimer()">Pause</button>
         <button class="reset" onclick="resetTimer()">Reset</button>
     </div>
@@ -170,7 +172,7 @@ button:hover {
 
 <script>
 
-const WORK_TIME = 25 * 60;
+const WORK_TIME = 1 * 60;
 
 let timeLeft = WORK_TIME;
 let timerInterval = null;
